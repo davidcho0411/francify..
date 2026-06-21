@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francify - AI French Immersion Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="main-header" class="hidden">
+            <div class="logo">🇫🇷 Francify</div>
+            <nav>
+                <button id="nav-scenarios" class="nav-btn active">Scénarios</button>
+                <button id="nav-stats" class="nav-btn">Statistiques</button>
+                <button id="nav-logout" class="nav-btn">Déconnexion</button>
+            </nav>
+        </header>
+
+        <!-- Login Screen -->
+        <section id="login-screen" class="screen active">
+            <div class="login-card glass-panel">
+                <div class="brand">
+                    <span class="flag-icon">🇫🇷</span>
+                    <h1>Francify</h1>
+                </div>
+                <p class="subtitle">Votre simulateur d'immersion française</p>
+                
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Mot de passe" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Commencer (Start)</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Scenario Selection Screen -->
+        <section id="scenario-screen" class="screen hidden">
+            <div class="container">
+                <div class="header-content">
+                    <h2>Choisissez votre scénario</h2>
+                    <p>Where would you like to practice your French today?</p>
+                </div>
+                
+                <div class="difficulty-selector">
+                    <label>Niveau (Level):</label>
+                    <select id="difficulty-select">
+                        <option value="beginner">Débutant (Beginner)</option>
+                        <option value="intermediate">Intermédiaire (Intermediate)</option>
+                        <option value="advanced">Avancé (Advanced)</option>
+                    </select>
+                </div>
+
+                <div class="scenario-grid">
+                    <div class="scenario-card" data-scenario="cafe">
+                        <div class="icon-wrap"><i class="fa-solid fa-mug-hot"></i></div>
+                        <h3>Au Café</h3>
+                        <p>Commander un café et un croissant.</p>
+                    </div>
+                    <div class="scenario-card" data-scenario="restaurant">
+                        <div class="icon-wrap"><i class="fa-solid fa-utensils"></i></div>
+                        <h3>Au Restaurant</h3>
+                        <p>Dîner et parler avec le serveur.</p>
+                    </div>
+                    <div class="scenario-card" data-scenario="airport">
+                        <div class="icon-wrap"><i class="fa-solid fa-plane"></i></div>
+                        <h3>À l'Aéroport</h3>
+                        <p>Enregistrement et sécurité.</p>
+                    </div>
+                    <div class="scenario-card" data-scenario="hotel">
+                        <div class="icon-wrap"><i class="fa-solid fa-bell"></i></div>
+                        <h3>À l'Hôtel</h3>
+                        <p>Faire le check-in et demander des infos.</p>
+                    </div>
+                    <div class="scenario-card" data-scenario="university">
+                        <div class="icon-wrap"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3>À l'Université</h3>
+                        <p>Parler avec les professeurs et étudiants.</p>
+                    </div>
+                    <div class="scenario-card" data-scenario="interview">
+                        <div class="icon-wrap"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Entretien d'embauche</h3>
+                        <p>Passer un entretien professionnel.</p>
+                    </div>
+                    <div class="scenario-card" data-scenario="travel">
+                        <div class="icon-wrap"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <h3>En Voyage</h3>
+                        <p>Demander son chemin dans la rue.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Conversation Screen -->
+        <section id="chat-screen" class="screen hidden">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <button id="back-to-scenarios" class="btn-icon"><i class="fa-solid fa-arrow-left"></i></button>
+                    <div class="chat-title">
+                        <h2 id="current-scenario-title">Au Café</h2>
+                        <span id="current-difficulty-badge" class="badge">Débutant</span>
+                    </div>
+                    <div class="placeholder"></div>
+                </div>
+
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages go here -->
+                </div>
+
+                <!-- Grammar Correction Modal -->
+                <div id="grammar-feedback" class="grammar-feedback hidden">
+                    <div class="feedback-header">
+                        <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Conseil (Tip)</h4>
+                        <button id="close-feedback"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="feedback-content">
+                        <p class="original">Original: <span id="fb-original"></span></p>
+                        <p class="suggestion">Correction: <span id="fb-suggestion"></span></p>
+                        <p class="explanation" id="fb-explanation"></p>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <button id="btn-mic" class="btn-mic"><i class="fa-solid fa-microphone"></i></button>
+                    <input type="text" id="chat-input" placeholder="Tapez votre message en français..." autocomplete="off">
+                    <button id="btn-send" class="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Statistics Screen -->
+        <section id="stats-screen" class="screen hidden">
+            <div class="container">
+                <h2>Vos Statistiques</h2>
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <i class="fa-solid fa-comments"></i>
+                        <h3>Conversations</h3>
+                        <p id="stat-conv-count" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>Temps d'apprentissage</h3>
+                        <p id="stat-time" class="stat-value">0 min</p>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <i class="fa-solid fa-star"></i>
+                        <h3>Score Cumulé</h3>
+                        <p id="stat-score" class="stat-value">0</p>
+                    </div>
+                </div>
+
+                <div class="chart-section glass-panel mt-4">
+                    <h3>Activité de la semaine</h3>
+                    <div class="bar-chart" id="weekly-chart">
+                        <!-- Bars injected via JS -->
+                    </div>
+                </div>
+
+                <div class="mistakes-section glass-panel mt-4">
+                    <h3>Carnet d'erreurs (Mistakes)</h3>
+                    <ul id="mistakes-list" class="mistakes-list">
+                        <!-- Mistakes go here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
